@@ -62,7 +62,7 @@ worker/               Cloudflare Worker (Gemini 문맥 검수)
   index.js
   wrangler.toml
   DEPLOY.md
-tests/                파이썬 단위 테스트 (엔진 40 + API 10 + 프로급 20)
+tests/                파이썬 단위 테스트 (엔진 40 + API 13 + 프로급 20 = 73)
 tools/
   gen_web_data.py     lexicon.py·samples.py → docs/lexicon.js·samples.js
   parity_check.py     파이썬 엔진 ↔ JS 엔진 판정 대조
@@ -86,7 +86,7 @@ cd saas/alimtalk-checker
 
 ```sh
 python3 tools/gen_web_data.py          # docs/lexicon.js, docs/samples.js 갱신
-python3 -m unittest discover -s tests  # 70개
+python3 -m unittest discover -s tests  # 73개
 LD_LIBRARY_PATH=/workspace/.local/chromedeps python3 tools/parity_check.py   # 두 엔진 대조
 ```
 

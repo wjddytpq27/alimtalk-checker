@@ -250,7 +250,10 @@
     if (verdict.note_count) counts.push("참고 " + verdict.note_count + "건");
     els.verdictCounts.textContent = counts.length ? counts.join(" · ") : "차단 0건 · 경고 0건";
     els.verdictReason.textContent = verdict.reason;
-    els.findingCount.textContent = data.findings.length ? data.findings.length + "건" : "";
+    const findingGroups = groupFindings(data.findings || []);
+    els.findingCount.textContent = findingGroups.length
+      ? findingGroups.length + "건" + (data.findings.length > findingGroups.length ? " · " + data.findings.length + "곳" : "")
+      : "";
 
     renderStats(data.stats);
     renderFindings(data.findings || []);

@@ -75,6 +75,30 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(data["verdict"]["level"], "block")
 
+    def test_meta_template_types(self):
+        status, _, body = self.get("/api/meta")
+        data = json.loads(body)
+        self.assertEqual(status, 200)
+        self.assertEqual(set(data["template_types"]), {"BA", "EX", "AD", "MI"})
+
+    def test_check_template_type(self):
+        status, data = self.post(
+            {
+                "body": SAMPLE_PASS["body"],
+                "buttons": SAMPLE_PASS["buttons"],
+                "template_type": "채널추가형",
+                "extra": "",
+            }
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(data["template"]["type"], "AD")
+        self.assertEqual(data["verdict"]["level"], "warn")
+
+    def test_check_extra_invalid(self):
+        status, data = self.post({"body": "안내", "extra": 3})
+        self.assertEqual(status, 400)
+        self.assertEqual(data["error"], "invalid_extra")
+
     def test_invalid_json(self):
         status, data = self.post(None, raw=b"{not json")
         self.assertEqual(status, 400)

@@ -74,7 +74,6 @@ tools/
 ## 로컬 실행
 
 ```sh
-cd saas/alimtalk-checker
 ./run.sh                  # http://127.0.0.1:8787
 ```
 
@@ -87,7 +86,7 @@ cd saas/alimtalk-checker
 ```sh
 python3 tools/gen_web_data.py          # docs/lexicon.js, docs/samples.js 갱신
 python3 -m unittest discover -s tests  # 73개
-LD_LIBRARY_PATH=/workspace/.local/chromedeps python3 tools/parity_check.py   # 두 엔진 대조
+python3 tools/parity_check.py          # 두 엔진 대조 (브라우저 실행, playwright 필요)
 ```
 
 `engine.py` 로직을 고치면 `docs/engine.js`도 같은 규칙으로 고친 뒤 `parity_check.py`로 두 엔진 판정이 같은지 확인한다.

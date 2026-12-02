@@ -31,7 +31,7 @@ export default {
     if (request.method !== "POST") {
       return json({ ok: false, error: "method_not_allowed" }, 405, cors);
     }
-    if (url.pathname !== "/check") {
+    if (url.pathname !== "/check" && url.pathname !== "/") {
       return json({ ok: false, error: "not_found" }, 404, cors);
     }
     if (origin && cors["Access-Control-Allow-Origin"] === "null") {

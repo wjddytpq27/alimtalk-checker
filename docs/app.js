@@ -338,7 +338,7 @@
           box.appendChild(row);
         }
         const afterRow = el("div", "fix-row");
-        afterRow.appendChild(el("span", "fix-label", "수정 후"));
+        afterRow.appendChild(el("span", "fix-label", fix.after ? "수정 후" : "고치는 법"));
         if (fix.after) {
           afterRow.appendChild(el("span", "fix-value", fix.after));
           const copy = el("button", "copy", "복사");

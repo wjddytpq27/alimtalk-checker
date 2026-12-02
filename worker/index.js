@@ -220,6 +220,7 @@ function buildPrompt(value, env) {
   lines.push("2. 정보성을 유지하면서 심사를 통과할 만한 자연스러운 수정 문장을 서로 다른 표현으로 2개 만든다. 원문의 사실(금액, 날짜, 상품, 변수)은 바꾸지 않는다.");
   lines.push("3. 새 사실을 만들지 않는다. 변수는 #{이름} 형식을 유지한다. 각 수정안은 1,000자 이하.");
   lines.push("4. 출력은 정해진 JSON 스키마만 사용한다. 설명 문장을 JSON 밖에 쓰지 않는다.");
+  lines.push("5. summary, title, detail, label, why 등 모든 출력 문장은 반드시 자연스러운 한국어로 작성한다.");
   return lines.join("\n");
 }
 

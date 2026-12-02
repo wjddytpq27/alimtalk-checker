@@ -45,7 +45,7 @@
 ## 구조
 
 ```
-docs/                 정적 사이트 — GitHub Pages가 이 폴더를 서빙한다 (원본이자 배포본)
+docs/                 정적 사이트 원본 (배포는 gh-pages 브랜치 루트로 복사)
   index.html
   styles.css
   app.js              화면 로직
@@ -90,7 +90,18 @@ python3 tools/parity_check.py          # 두 엔진 대조 (브라우저 실행,
 ```
 
 `engine.py` 로직을 고치면 `docs/engine.js`도 같은 규칙으로 고친 뒤 `parity_check.py`로 두 엔진 판정이 같은지 확인한다.
-`docs/`가 곧 배포본이라 복사 단계가 없다. Pages는 `main` 브랜치 `/docs` 폴더를 서빙한다.
+배포: Pages는 `gh-pages` 브랜치 루트를 서빙한다(`main`의 `docs/`와 같은 파일).
+Pickle의 GitHub 연결 토큰에는 Pages 권한이 없어 `main` `/docs` 소스로 바꾸는 API 호출이 403이었다.
+그래서 `docs/`를 고치면 `gh-pages` 브랜치도 같이 갱신해야 사이트에 반영된다:
+
+```
+rm -rf /tmp/pages-sync && mkdir /tmp/pages-sync && cd /tmp/pages-sync
+git init -q -b gh-pages && git remote add origin https://github.com/wjddytpq27/alimtalk-checker.git
+cp -r /workspace/repo/alimtalk-checker/docs/. . && touch .nojekyll
+git add -A && git -c user.name=정요셉 -c user.email=wjddytpq27@users.noreply.github.com commit -qm deploy && git push -f origin gh-pages
+```
+
+공개 주소: https://wjddytpq27.github.io/alimtalk-checker/
 
 ## AI 문맥 검수 (선택)
 

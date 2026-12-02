@@ -445,12 +445,12 @@ textarea:focus { border-color: var(--ink); outline: none; }
 .fix { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); display: grid; gap: 5px; }
 .fix-row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: start;
   font-size: 12.5px;
 }
-.fix-label { font-size: 11.5px; color: var(--muted); padding-top: 1px; }
+.fix-label { font-size: 11.5px; color: var(--muted); padding-top: 1px; white-space: nowrap; }
 .fix-value { color: var(--ink); word-break: break-all; }
 .fix-value.before { color: var(--muted); }
 .fix-value.delete { color: var(--muted); }
@@ -707,7 +707,7 @@ textarea:focus { border-color: var(--ink); outline: none; }
   .button-row .btn-name { grid-area: name; }
   .button-row .btn-link { grid-area: link; }
   .button-row .row-remove { grid-area: remove; }
-  .fix-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .fix-row { grid-template-columns: 61px minmax(0, 1fr) auto; }
   .stats { gap: 12px; }
 }
 

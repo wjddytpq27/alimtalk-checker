@@ -7,7 +7,7 @@ compatibility_date = "2026-11-01"
 # 검수를 허용할 사이트 주소. 쉼표로 구분한다. 공개 테스트라면 "*"로 두어도 된다.
 ALLOWED_ORIGINS = "https://wjddytpq27.github.io,http://127.0.0.1:8787,http://localhost:8787"
 DAILY_LIMIT = "3"
-GEMINI_MODEL = "gemini-2.0-flash"
+GEMINI_MODEL = "gemini-2.5-flash"
 
 # 하루 3회 제한을 IP별로 유지하려면 KV를 붙인다. (무료 플랜 포함)
 # npx wrangler kv namespace create QUOTA  → 나온 id를 아래에 넣고 주석을 푼다.

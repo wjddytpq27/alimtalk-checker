@@ -189,7 +189,7 @@ async function bumpQuota(env, key, used) {
 /* ------------------------------------------------------------------- Gemini */
 
 function modelName(env) {
-  return env.GEMINI_MODEL || "gemini-2.0-flash";
+  return env.GEMINI_MODEL || "gemini-2.5-flash";
 }
 
 function buildPrompt(value, env) {

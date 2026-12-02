@@ -84,7 +84,7 @@ curl -s -X POST https://alimtalk-checker-ai.<서브도메인>.workers.dev/check 
 | 429 | 오늘 무료 호출 소진 | "오늘 무료 호출을 모두 사용했습니다" |
 | 503 | `GEMINI_API_KEY` 미설정 | "AI 키가 설정되지 않았습니다" |
 
-`DAILY_LIMIT`(기본 3)과 `GEMINI_MODEL`(기본 `gemini-2.0-flash`)은 `wrangler.toml`의 `[vars]`에서 바꾼다.
+`DAILY_LIMIT`(기본 3)과 `GEMINI_MODEL`(기본 `gemini-2.5-flash`)은 `wrangler.toml`의 `[vars]`에서 바꾼다.
 모델 이름과 무료 한도는 Google 쪽 정책이 바뀔 수 있으니 배포 전에 사용 가능한 모델인지 확인한다.
 
 ## 6. 보안과 비용
